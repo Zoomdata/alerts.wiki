@@ -2,6 +2,9 @@ These release notes cover the updates to the latest major release.
 
 # 0.6
 
+## 0.6.1
+Discovered issues with special characters in passwords for the screenshot service.  Since Zoomdata by default requires special ccharacters this could be a blocker for users.  This release allows all supported special characters in the password.
+
 ## 0.6.0
 This major release includes new functionality as well as architecture changes on the back end.  These changes are breaking, existing notification configurations cannot be migrated to this version and must be re-created.  If you have existing notifications that need to be transferred to the new installation contact Zoomdata support (support@zoomdata.com) and request assistance.
 
