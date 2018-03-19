@@ -22,17 +22,20 @@ Changing static properties requires a restart of the services.
 If a property is dynamic, meaning it can change through the lifecycle of Alert Service, then it can be specified in both shared.yml and the Consul Server. When each service starts for the first time it loads the configured properties from the environment defined by shared.yml and pushes them to Consul.  Subsequent requests for property values are made by the services to Consul.  Changing a property in shared.yml will have no effect if the property value already exists in Consul, properties are only read from the Docker environment when they do not exist in Consul.
 
 
-These dynamic configuration items are (DOCKER_PROPERTY_NAME - CONSUL_PROPERTY_NAME - DESCRIPTION):
+These dynamic configuration items are:
 
-1. ZOOMDATA_URL - alerts.zoomdata.url - The Zoomdata url to reference for all querying related activities.
-2. ZOOMDATA_USERNAME - alerts.zoomdata.username - The Zoomdata username.
-3. ZOOMDATA_PASSWORD - alerts.zoomdata.password - The Zoomdata password.
-4. ZOOMDATA_CLIENTID - alerts.zoomdata.clientid - The Zoomdata Oauth2 token clientid.
-5. SHOW_URL - alerts.show.url - Whether or not to show the Zoodmata URL on the UI.
-8. SMTP_FROM - alerts.smtp.from - The email you want the mail dispatch SMTP server to use.
-9. SCREENSHOT_URL - alerts.screenshot.url - The URL for the screenshot service API endpoint.
-10. SCREENSHOT_READ_TIMEOUT - alerts.read.timeout - (Optional) The read timeout for getting the screenshot.
-11. SCREENSHOT_CONNECT_TIMEOUT - alerts.connect.timeout - (Optional) The connection timeout for getting the screenshot.
+| Docker Property            | Consul Property            | Description                                                        |
+|----------------------------|----------------------------|--------------------------------------------------------------------|
+| ZOOMDATA_URL               | alerts.zoomdata.url        | The Zoomdata URL to reference for all querying related activities. |
+| ZOOMDATA_USERNAME          | alerts.zoomdata.username   | The Zoomdata username.                                             |
+| ZOOMDATA_PASSWORD          | alerts.zoomdata.password   | The Zoomdata password. This will be obfuscated upon use.           |
+| ZOOMDATA_CLIENTID          | alerts.zoomdata.clientid   | The Zoomdata OAUTH2 Token ClientID.                                |
+| SHOW_URL                   | alerts.show.url            | Whether or not to show the Zoomdata URL in the UI.                 |
+| SMTP_FROM                  | alerts.smtp.from           | The email address you want the mail dispatch SMTP server to use.   |
+| SCREENSHOT_URL             | alerts.screenshot.url      | The URL for the screenshot service API endpoint.                   |
+| SCREENSHOT_READ_TIMEOUT    | alerts.read.timeout        | (OPTIONAL) The read timeout for getting the screenshot.            |
+| SCREENSHOT_CONNECT_TIMEOUT | alerts.connect.timeout     | (OPTIONAL) The connection timeout for getting the screenshot.      |
+| N/A                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7.0+) The priorities that are displayed in an alert dropdown. |
 
 **Note** that if a password contains a dollar sign (‘$’) character it will need to be escaped in the YAML file using ‘$$’.  So if your password is pa$sword then enter as pa$$sword
 
