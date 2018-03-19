@@ -35,7 +35,7 @@ These dynamic configuration items are:
 | SCREENSHOT_URL             | alerts.screenshot.url      | The URL for the screenshot service API endpoint.                   |
 | SCREENSHOT_READ_TIMEOUT    | alerts.read.timeout        | (OPTIONAL) The read timeout for getting the screenshot.            |
 | SCREENSHOT_CONNECT_TIMEOUT | alerts.connect.timeout     | (OPTIONAL) The connection timeout for getting the screenshot.      |
-| N/A                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7.0+) The priorities that are displayed in an alert dropdown. |
+| ZOOMDATA_PRIORITIES                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7.0+) The priorities that are displayed in an alert dropdown. If not defined, it will default to low,medium,high,critical |
 
 **Note** that if a password contains a dollar sign (‘$’) character it will need to be escaped in the YAML file using ‘$$’.  So if your password is pa$sword then enter as pa$$sword
 
