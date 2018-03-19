@@ -8,14 +8,19 @@ On the first startup of the services all properties are loaded from the Docker c
 
 Properties in docker-compose.override.yml and some properties in shared.yml are static, meaning they are used at start up but not refreshed while the system is running. These static configuration items are (DOCKER_PROPERTY_NAME - DESCRIPTION):
 
-1. The volume defined for PostGRESQL data in the docker-compose.override.yml file
-1. SSL configuration for Alert Manager, defined in docker-compose.override.yml
-1. POSTGRES_PASSWORD - The password for the postgres database
-1. LOGGING_MODE - The logging mode (ie: INFO, DEBUG, ERROR, WARN) for all the containers
-1. DISCOVERY_HOST - The IP for the Consul Server
-1. DISCOVERY_PORT - The PORT for the Consul Server
-6. SMTP_HOST - The mail dispatch SMTP hostname/IP.
-7. SMTP_PORT - The mail dispatch SMTP port.
+| Docker Property   | Description                                                                                        |
+|-------------------|----------------------------------------------------------------------------------------------------|
+| POSTGRES_PASSWORD | The password for the Postgres database                                                             |
+| LOGGING_MODE      | The logging mode (ie: INFO, DEBUG, ERROR, WARN) for all the containers                             |
+| DISCOVERY_HOST    | The IP for the consul server.                                                                      |
+| DISCOVERY_PORT    | The port for the consul server.                                                                    |
+| SMTP_HOST         | The mail dispatch SMTP hostname/IP.                                                                |
+| SMTP_PORT         | The mail dispatch SMTP port.                                                                       |
+| KEYSTORE_LOCATION | (To Enable SSL) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
+| KEYSTORE_PASSWORD | (To Enable SSL) The Keystore JKS file's password.                                                  |
+| SERVER_PORT       | (To Enable SSL) The SSL Server Port                                                                |
+
+When defining the KEYSTORE_LOCATION remember that it is within the alert-manager docker volume. To push the JKS file within the volume you may need to define a `volumes` attribute in `docker-compose.override.yml` which is defined similar to: `./ssl_conf:/opt/zoomdata/conf`
 
 Changing static properties requires a restart of the services.
 
