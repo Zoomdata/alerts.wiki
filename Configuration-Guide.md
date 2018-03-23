@@ -19,6 +19,7 @@ Properties in docker-compose.override.yml and some properties in shared.yml are 
 | KEYSTORE_LOCATION | (To Enable SSL v0.7+) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
 | KEYSTORE_PASSWORD | (To Enable SSL v0.7+) The Keystore JKS file's password.                                                  |
 | SERVER_PORT       | (To Enable SSL v0.7+) The SSL Server Port                                                                |
+| ALLOW_UNSIGNED_CERT       | (v0.7+) Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               |
 
 When defining the KEYSTORE_LOCATION remember that it is within the alert-manager docker volume. To push the JKS file within the volume you may need to define a `volumes` attribute in `docker-compose.override.yml` which is defined similar to: `./ssl_conf:/opt/zoomdata/conf`
 
