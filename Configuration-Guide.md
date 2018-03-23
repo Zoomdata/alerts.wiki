@@ -37,12 +37,15 @@ These dynamic configuration items are:
 | ZOOMDATA_CLIENTID          | alerts.zoomdata.clientid   | The Zoomdata OAUTH2 Token ClientID.                                |
 | SHOW_URL                   | alerts.show.url            | Whether or not to show the Zoomdata URL in the UI.                 |
 | SMTP_FROM                  | alerts.smtp.from           | The email address you want the mail dispatch SMTP server to use.   |
-| SCREENSHOT_URL             | alerts.screenshot.url      | The URL for the screenshot service API endpoint.                   |
+| SCREENSHOT_URL             | alerts.screenshot.url      | The URL for the screenshot service API endpoint. See 
+ screenshot service Note Below                  |
 | SCREENSHOT_READ_TIMEOUT    | alerts.read.timeout        | (OPTIONAL) The read timeout for getting the screenshot.            |
 | SCREENSHOT_CONNECT_TIMEOUT | alerts.connect.timeout     | (OPTIONAL) The connection timeout for getting the screenshot.      |
 | ALERT_PRIORITIES                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7+) The priorities that are displayed in an alert dropdown. If not defined, it will default to low,medium,high,critical |
 
 **Note** that if a password contains a dollar sign (‘$’) character it will need to be escaped in the YAML file using ‘$$’.  So if your password is pa$sword then enter as pa$$sword
+
+**Note** The screenshot service is packaged as part of the deployment.  For this configuration option use `http://screenshot_service:8080/service/screenshot`.  As Zoomdata updates the available screenshot options this URL may need to change to take advantage of new capabilities.
 
 The end result will look something like this in consul once properties are created or pushed up from the docker file:
 ![Consul Config Example](https://raw.githubusercontent.com/WerlingM/alerts_user_guide/master/images/consul_config_example.png)
