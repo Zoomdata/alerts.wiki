@@ -1,5 +1,15 @@
 These release notes cover the updates to the latest major release.
 
+# 0.7
+
+# 0.7.0
+* To support the multiple dispatch model the e-mail attributes (addresses, template, screenshot flag) have been combined into a block on the UI, configurable for each of the property levels.
+* Customers can develop and deploy their own dispatch services.  The architecture allows for each service to define its own basic user interface in HTML that is displayed on the alert configuration screen.
+* Customers can define their own priority levels. The default is "Low", "Medium", "High", "Critical", but can be overridden by defining the "ALERT_PRIORITIES" in shared.yml
+* Updates to support SSL for the Alert Manager page
+* Passwords stored in Consul are automatically encrypted
+* Support for Zoomdata instance using unsigned certificate for SSL
+
 # 0.6
 
 ## 0.6.1
