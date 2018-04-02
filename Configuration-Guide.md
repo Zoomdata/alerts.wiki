@@ -16,10 +16,10 @@ Properties in docker-compose.override.yml and some properties in shared.yml are 
 | DISCOVERY_PORT    | The port for the consul server.                                                                    |
 | SMTP_HOST         | The mail dispatch SMTP hostname/IP.                                                                |
 | SMTP_PORT         | The mail dispatch SMTP port.                                                                       |
-| KEYSTORE_LOCATION | (To Enable SSL v0.7+) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
-| KEYSTORE_PASSWORD | (To Enable SSL v0.7+) The Keystore JKS file's password.                                                  |
-| SERVER_PORT       | (To Enable SSL v0.7+) The SSL Server Port                                                                |
-| ALLOW_UNSIGNED_CERT       | (v0.7+) Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               |
+| KEYSTORE_LOCATION | (To Enable SSL v0.7.0+) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
+| KEYSTORE_PASSWORD | (To Enable SSL v0.7.0+) The Keystore JKS file's password.                                                  |
+| SERVER_PORT       | (To Enable SSL v0.7.0+) The SSL Server Port                                                                |
+| ALLOW_UNSIGNED_CERT       | (v0.7.0+) Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               |
 
 When defining the KEYSTORE_LOCATION remember that it is within the alert-manager docker volume. To push the JKS file within the volume you may need to define a `volumes` attribute in `docker-compose.override.yml` which is defined similar to: `./ssl_conf:/opt/zoomdata/conf`
 
@@ -32,7 +32,8 @@ These dynamic configuration items are:
 
 | Docker Property            | Consul Property            | Description                                                        |
 |----------------------------|----------------------------|--------------------------------------------------------------------|
-| ZOOMDATA_URL               | alerts.zoomdata.url        | The Zoomdata URL to reference for all querying related activities. |
+| ZOOMDATA_URL               | alerts.zoomdata.url        | The Public Zoomdata URL to reference for all querying related activities. |
+| ZOOMDATA_PRIVATE_URL               | alerts.zoomdata.private.url        |  (OPTIONAL - v0.7.1+) The private Zoomdata URL that is particularly useful for reverse proxies. If it is not defined then it will automatically be set to the public Zoomdata URL. |
 | ZOOMDATA_USERNAME          | alerts.zoomdata.username   | The Zoomdata username.                                             |
 | ZOOMDATA_PASSWORD          | alerts.zoomdata.password   | The Zoomdata password. This will be obfuscated upon use.           |
 | ZOOMDATA_CLIENTID          | alerts.zoomdata.clientid   | The Zoomdata OAUTH2 Token ClientID.                                |
@@ -42,7 +43,7 @@ These dynamic configuration items are:
  screenshot service Note Below                  |
 | SCREENSHOT_READ_TIMEOUT    | alerts.read.timeout        | (OPTIONAL) The read timeout for getting the screenshot.            |
 | SCREENSHOT_CONNECT_TIMEOUT | alerts.connect.timeout     | (OPTIONAL) The connection timeout for getting the screenshot.      |
-| ALERT_PRIORITIES                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7+) The priorities that are displayed in an alert dropdown. If not defined, it will default to low,medium,high,critical |
+| ALERT_PRIORITIES                        | alerts.zoomdata.priorities | (OPTIONAL - v0.7.0+) The priorities that are displayed in an alert dropdown. If not defined, it will default to low,medium,high,critical |
 
 **Note** that if a password contains a dollar sign (‘$’) character it will need to be escaped in the YAML file using ‘$$’.  So if your password is pa$sword then enter as pa$$sword
 
