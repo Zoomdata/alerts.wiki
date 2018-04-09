@@ -101,6 +101,8 @@ docker load -i query-scheduler-{VERSION}.tar
 
 These two files, docker-compose.override.yml and shared.yml, set the initial configuration for the docker containers on your server.  Properties specific to the installation environment are entered in these files.  The properties are then stored in Consul for run-time access.  See the [[Configuration Guide]] for details on how the Alerts Service maintains configurations and how to edit configuration after installation.
 
+Do not make your local configurations in docker-compose.yml.  This core file will be updated with future versions service. Any changes you make in docker-compose.yml will be overwritten when the Alerts Service is upgraded.
+
 **NOTE** Recommended to back up the docker-compose.override.yml and shared.yml files.  Updates should not overwrite these files, but keeping an extra copy is a best practice for disaster recovery.
 
 **Note** that YAML files have specific indentation requirements, maintain the number of spaces at the start of each line
@@ -113,10 +115,18 @@ Next, edit shared.yml to set all of the shared properties for the Docker contain
 
 Once the configuration options are set, run `docker-compose up`.  Alternatively, run `docker-compose up -d` to run in a detached state, which will keep the containers running in the background.
 
-## Rabbit MQ
+## Other Installation Options
+### Rabbit MQ
 
 Alerts Service, as of 0.6.0, switched from Kafka to Rabbit MQ for internal message management.  Zoomdata, as of 2.6.2, also uses Rabbit MQ.  If using these versions on the same machine there will be a collision of ports.  Either change the port number mapping for Rabbit MQ in the alerts configuration or externalize the Rabbit MQ used by alerts to point to the Zoomdata instance.
 
-## PostgreSQL
+### PostgreSQL
 
 Alerts Service uses PostgreSQL to store alert configurations and logs.  The Docker configuration for alerts maps the port to a non-default value so it does not conflict with the PostgreSQL used by Zoomdata.  Users can optionally externalize PostgreSQL for alerts to use the same database server instance, as described in [[ External PostGRES ]].
+
+### Automatically Start Services on Boot
+Docker includes an option to automatically restart services when the Docker daemon is restarted.  This option is not enabled by default in the Alerts Service configuration.  The risk is that if there is a settings error while you are setting up the services could constantly be restarting, making it difficult to fix the issue.  Once your configuration is working on your production environment you may want to enable automatic restart to prevent service interruptions.
+
+The Docker compose configuration uses version 2 of the file format.  This version supports a restart tag as described in the [Docker documentation](https://docs.docker.com/compose/compose-file/compose-file-v2/#restart). The restart setting should be added to the docker-compose.override.yml file.  For each service add a new entry:
+`restart:always`
+Making sure to follow indentation rules for YML files.
