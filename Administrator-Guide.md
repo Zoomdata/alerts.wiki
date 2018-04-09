@@ -130,3 +130,9 @@ Docker includes an option to automatically restart services when the Docker daem
 The Docker compose configuration uses version 2 of the file format.  This version supports a restart tag as described in the [Docker documentation](https://docs.docker.com/compose/compose-file/compose-file-v2/#restart). The restart setting should be added to the docker-compose.override.yml file.  For each service add a new entry:
 `restart:always`
 Making sure to follow indentation rules for YML files.
+
+docker-compose.override.yml does not contain sections for all services.  Add additional blocks for required services as definedin docker-compose.yml to the override file to make sure all services are configured for automatic restart.  For example, as of Alerts Service version 0.8.0 the override file does not include RabbitMQ, so a new block should be added:
+```yml
+  rabbitmq:
+    restart:always
+```
