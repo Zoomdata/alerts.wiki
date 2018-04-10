@@ -12,7 +12,7 @@ Properties in docker-compose.override.yml and some properties in shared.yml are 
 |-------------------|----------------------------------------------------------------------------------------------------|
 | POSTGRES_PASSWORD | The password for the Postgres database                                                             |
 | LOGGING_MODE      | The logging mode (ie: INFO, DEBUG, ERROR, WARN) for all the containers                             |
-| DISCOVERY_HOST    | The IP for the consul server.                                                                      |
+| DISCOVERY_HOST    | The IP for the consul server. This should not be 'localhost', but the IP address where consul is running, even if Docker is hosted on the same server as Zoomdata.  'localhost' points to the Docker container itself.                                                                     |
 | DISCOVERY_PORT    | The port for the consul server.                                                                    |
 | SMTP_HOST         | The mail dispatch SMTP hostname/IP.                                                                |
 | SMTP_PORT         | The mail dispatch SMTP port.                                                                       |
