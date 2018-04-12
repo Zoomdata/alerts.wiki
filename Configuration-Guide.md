@@ -27,6 +27,7 @@ Changing static properties requires a restart of the services.
 
 If a property is dynamic, meaning it can change through the lifecycle of Alert Service, then it can be specified in both shared.yml and the Consul Server. When each service starts for the first time it loads the configured properties from the environment defined by shared.yml and pushes them to Consul.  Subsequent requests for property values are made by the services to Consul.  Changing a property in shared.yml will have no effect if the property value already exists in Consul, properties are only read from the Docker environment when they do not exist in Consul.
 
+Something to note. If a property is not yet requested it will not post it to Consul. For instance, the SMTP_FROM property will only post to Consul from Docker once its used by the dispatch service.
 
 These dynamic configuration items are:
 
@@ -48,6 +49,13 @@ These dynamic configuration items are:
 **Note** that if a password contains a dollar sign (‘$’) character it will need to be escaped in the YAML file using ‘$$’.  So if your password is pa$sword then enter as pa$$sword
 
 **Note** The screenshot service is packaged as part of the deployment.  For this configuration option use `http://screenshot_service:8080/service/screenshot`.  As Zoomdata updates the available screenshot options this URL may need to change to take advantage of new capabilities.
+
+### REST Call to Update Consul Properties
+
+As of the release of 0.8 there will be an access control panel where these dynamic properties can be updated. If you are locked out of the Alerts Service due to a URL or CLIENTID change you may need to update these by sending a POST request to: `/service/application-properties/setConfig`
+
+For instance: 
+`curl 'http://localhost:8081/service/application-properties/setConfig' -H 'Content-Type: application/json' -X POST -d '{"alerts.property.key":"alerts.property.value"}'`
 
 The end result will look something like this in consul once properties are created or pushed up from the docker file:
 ![Consul Config Example](https://raw.githubusercontent.com/WerlingM/alerts_user_guide/master/images/consul_config_example.png)
