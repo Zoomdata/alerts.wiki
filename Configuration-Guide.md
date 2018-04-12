@@ -50,12 +50,12 @@ These dynamic configuration items are:
 
 **Note** The screenshot service is packaged as part of the deployment.  For this configuration option use `http://screenshot_service:8080/service/screenshot`.  As Zoomdata updates the available screenshot options this URL may need to change to take advantage of new capabilities.
 
+The end result will look something like this in consul once properties are created or pushed up from the docker file:
+![Consul Config Example](https://raw.githubusercontent.com/WerlingM/alerts_user_guide/master/images/consul_config_example.png)
+
 ### REST Call to Update Consul Properties
 
 As of the release of 0.8 there will be an access control panel where these dynamic properties can be updated. If you are locked out of the Alerts Service due to a URL or CLIENTID change you may need to update these by sending a POST request to: `/service/application-properties/setConfig`
 
 For instance: 
 `curl 'http://localhost:8081/service/application-properties/setConfig' -H 'Content-Type: application/json' -X POST -d '{"alerts.property.key":"alerts.property.value"}'`
-
-The end result will look something like this in consul once properties are created or pushed up from the docker file:
-![Consul Config Example](https://raw.githubusercontent.com/WerlingM/alerts_user_guide/master/images/consul_config_example.png)
