@@ -18,7 +18,7 @@ Properties in docker-compose.override.yml and some properties in shared.yml are 
 | SMTP_PORT         | The mail dispatch SMTP port.                                                                       |
 | KEYSTORE_LOCATION | (To Enable SSL v0.7.0+) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
 | KEYSTORE_PASSWORD | (To Enable SSL v0.7.0+) The Keystore JKS file's password.                                                  |
-| SERVER_PORT       | (To Enable SSL v0.7.0+) The SSL Server Port                                                                |
+| SERVER_PORT       | (To Enable SSL v0.7.0+) The SSL Server Port.  This is the _internal_ port for the docker container, usually 8443.  Needs to match the internal port reference in docker-compose.override.yml, e.g. - 8444:8443 (the second number is the internal port)                                                                |
 | ALLOW_UNSIGNED_CERT       | (v0.7.0+) Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               |
 
 When defining the KEYSTORE_LOCATION remember that it is within the alert-manager docker volume. To push the JKS file within the volume you may need to define a `volumes` attribute in `docker-compose.override.yml` which is defined similar to: `./ssl_conf:/opt/zoomdata/conf`
