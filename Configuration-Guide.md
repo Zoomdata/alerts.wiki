@@ -8,18 +8,21 @@ On the first startup of the services all properties are loaded from the Docker c
 
 Properties in docker-compose.override.yml and some properties in shared.yml are static, meaning they are used at start up but not refreshed while the system is running. These static configuration items are (DOCKER_PROPERTY_NAME - DESCRIPTION):
 
-| Docker Property   | Description                                                                                        |
-|-------------------|----------------------------------------------------------------------------------------------------|
-| POSTGRES_PASSWORD | The password for the Postgres database                                                             |
-| LOGGING_MODE      | The logging mode (ie: INFO, DEBUG, ERROR, WARN) for all the containers                             |
-| DISCOVERY_HOST    | The IP for the consul server. This should not be 'localhost', but the IP address where consul is running, even if Docker is hosted on the same server as Zoomdata.  'localhost' points to the Docker container itself.                                                                     |
-| DISCOVERY_PORT    | The port for the consul server.                                                                    |
-| SMTP_HOST         | The mail dispatch SMTP hostname/IP.                                                                |
-| SMTP_PORT         | The mail dispatch SMTP port.                                                                       |
-| KEYSTORE_LOCATION | (To Enable SSL v0.7.0+) The Keystore JKS file's absolute file path within the alert-manager docker volume. |
-| KEYSTORE_PASSWORD | (To Enable SSL v0.7.0+) The Keystore JKS file's password.                                                  |
-| SERVER_PORT       | (To Enable SSL v0.7.0+) The SSL Server Port.  This is the _internal_ port for the docker container, usually 8443.  Needs to match the internal port reference in docker-compose.override.yml, e.g. - 8444:8443 (the second number is the internal port)                                                                |
-| ALLOW_UNSIGNED_CERT       | (v0.7.0+) Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               |
+| Docker Property   | Description                                                                                        | Version | Required |
+|-------------------|----------------------------------------------------------------------------------------------------|-------------------|-------------------|
+| POSTGRES_PASSWORD | The password for the Postgres database                                                             | All | Yes |
+| LOGGING_MODE      | The logging mode (ie: INFO, DEBUG, ERROR, WARN) for all the containers                             | All | No |
+| DISCOVERY_HOST    | The IP for the consul server. This should not be 'localhost', but the IP address where consul is running, even if Docker is hosted on the same server as Zoomdata.  'localhost' points to the Docker container itself.                                                                     | All | No |
+| DISCOVERY_PORT    | The port for the consul server.                                                                    | All | No |
+| SMTP_HOST         | The mail dispatch SMTP hostname/IP.                                                                | 0.5 to 0.8.2 | Yes |
+| SMTP_PORT         | The mail dispatch SMTP port.                                                                       | 0.5 to 0.8.2 | Yes |
+| SMTP_AUTHNAME         | The mail dispatch SMTP username. Will set mail.smtp.auth to true, if not provided it will be set to false.                                                                       | 0.8.2 | No |
+| SMTP_PASSWORD         | The mail dispatch SMTP password.                                                                       | 0.8.2 | No |
+| SMTP_TLS         | true or false - Will set starttls enable/required to true or false.                                                                      | 0.8.2 | No |
+| KEYSTORE_LOCATION | The Keystore JKS file's absolute file path within the alert-manager docker volume. | 0.7.0+ | No |
+| KEYSTORE_PASSWORD | The Keystore JKS file's password.                                                  | 0.7.0+ | No |
+| SERVER_PORT       | The SSL Server Port.  This is the _internal_ port for the docker container, usually 8443.  Needs to match the internal port reference in docker-compose.override.yml, e.g. - 8444:8443 (the second number is the internal port)                                                                | 0.7.0+ | No |
+| ALLOW_UNSIGNED_CERT       | Defining whether you want to validate the Zoomdata Server's SSL Certificate or not. Useful for when you use an unsigned certificate on the Zoomdata server.                                                               | 0.7.0+ | No |
 
 When defining the KEYSTORE_LOCATION remember that it is within the alert-manager docker volume. To push the JKS file within the volume you may need to define a `volumes` attribute in `docker-compose.override.yml` which is defined similar to: `./ssl_conf:/opt/zoomdata/conf`
 
