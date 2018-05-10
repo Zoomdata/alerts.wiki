@@ -1,6 +1,7 @@
 # Installation
 
-The Alerts Service module requires Zoomdata 2.5.x (long term shippable) or Zoomdata 2.6.x (rapid release).
+As of Alerts Service version 0.8.0, Zoomdata 2.6.6 or later is required.  Alerts service does not support the Centos6 operating system.  
+
 ## Prerequisites
 * Alerts Service package - contact Zoomdata for a link
 * Server/workstation with Docker installed
